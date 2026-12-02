@@ -1,0 +1,16 @@
+[Unit]
+Description=Elavon HSR API (Node + React)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/elavon-api
+Environment=NODE_ENV=production
+EnvironmentFile=/home/ubuntu/elavon-api/.env
+ExecStart=/usr/bin/node server/src/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

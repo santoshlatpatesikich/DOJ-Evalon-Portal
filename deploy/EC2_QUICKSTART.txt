@@ -1,0 +1,36 @@
+# EC2 quick start (after upload)
+
+1. Extract
+   mkdir -p ~/elavon-api
+   tar -xzf ~/elavon-api-ec2-*.tar.gz -C ~/elavon-api
+   cd ~/elavon-api
+
+2. Create .env from example
+   cp .env.example .env
+   nano .env
+
+   Required:
+   NODE_ENV=production
+   PORT=4000
+   CLIENT_ORIGIN=https://YOUR_DOMAIN
+
+   ELAVON_ENV=demo
+   ELAVON_MERCHANT_ID=...
+   ELAVON_USER_ID=...
+   ELAVON_PIN=...
+
+   BOX_ENABLED=true
+   BOX_FOLDER_ID=...
+   BOX_ACCESS_TOKEN=...   # or JWT fields
+
+3. Install + HTTPS + service
+   sudo bash deploy/setup-server.sh YOUR_DOMAIN
+   sudo systemctl restart elavon-api
+
+4. After DNS A record points to Elastic IP
+   sudo certbot --nginx -d YOUR_DOMAIN
+
+5. Give Elavon this IP
+   curl -s https://YOUR_DOMAIN/api/ip
+
+Full guide: deploy/DEPLOY.md

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+server/secrets/*
+!server/secrets/.gitkeep
+*.pem
+*.key
+
+# Runtime data (transactions etc.)
+server/data/*
+!server/data/.gitkeep
+
+# Build output & deployment artifacts
+dist/
+build/
+dist-deploy/
+*.tar.gz
+*.zip
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

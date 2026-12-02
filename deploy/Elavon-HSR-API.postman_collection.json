@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Elavon HSR API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://3.220.176.50.sslip.io" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Outbound IP (for Elavon)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/ip"
+      }
+    },
+    {
+      "name": "Payment Config",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/payment/config"
+      }
+    },
+    {
+      "name": "Create Session Token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": \"10.00\",\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"invoiceNumber\": \"INV-001\",\n  \"description\": \"HSR filing test\"\n}"
+        },
+        "url": "{{baseUrl}}/api/payment/token"
+      }
+    },
+    {
+      "name": "Complete Payment (success)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "outcome", "value": "success", "type": "text" },
+            { "key": "status", "value": "approved", "type": "text" },
+            { "key": "amount", "value": "10.00", "type": "text" },
+            {
+              "key": "form",
+              "value": "{\"filingName\":\"Test Filing\",\"transactionNumber\":\"TXN-001\",\"dateSubmittingToCalifornia\":\"2026-07-29\",\"cityName\":\"Sacramento\",\"jointVenture\":\"No\",\"filedBy\":\"Acquiring Person\",\"personFiling\":\"Self\",\"subjectToNonUsFiling\":\"No\",\"submissionDate\":\"2026-07-29\"}",
+              "type": "text"
+            },
+            {
+              "key": "payment",
+              "value": "{\"ssl_txn_id\":\"TEST123\",\"ssl_result\":\"0\",\"ssl_result_message\":\"APPROVAL\",\"ssl_amount\":\"10.00\"}",
+              "type": "text"
+            },
+            { "key": "hsrForm", "type": "file", "src": [] }
+          ]
+        },
+        "url": "{{baseUrl}}/api/payment/complete"
+      }
+    },
+    {
+      "name": "Complete Payment (failure)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "outcome", "value": "failure", "type": "text" },
+            { "key": "status", "value": "declined", "type": "text" },
+            { "key": "amount", "value": "10.00", "type": "text" },
+            { "key": "error", "value": "Card declined", "type": "text" },
+            {
+              "key": "form",
+              "value": "{\"filingName\":\"Test Filing\",\"transactionNumber\":\"TXN-001\",\"cityName\":\"Sacramento\"}",
+              "type": "text"
+            },
+            {
+              "key": "payment",
+              "value": "{\"ssl_result_message\":\"DECLINED\"}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/payment/complete"
+      }
+    }
+  ]
+}
